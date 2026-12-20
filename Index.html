@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHTN 6: Một số dạng năng lượng</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font chữ thân thiện cho học sinh -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Hiệu ứng vở ô ly cho góc ghi chép */
+        .notebook-paper {
+            background-color: #fffdf7;
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+            background-size: 24px 24px;
+            border-left: 4px solid #f43f5e;
+        }
+        /* Hiệu ứng nổi cho thẻ */
+        .energy-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .energy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+        }
+        /* Hiệu ứng chuyển tab mượt mà */
+        .tab-section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+        .tab-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Thanh điều hướng dạng Tab ở trên -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-sky-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow">⚡</div>
+                <div>
+                    <h1 class="font-bold text-sky-800 text-base sm:text-lg leading-tight">KHTN 6 • Bài 46/47</h1>
+                    <p class="text-xs text-slate-500 font-medium">Một số dạng năng lượng</p>
+                </div>
+            </div>
+
+            <nav id="tab-nav" class="flex flex-wrap gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold">
+                <button onclick="switchTab(0)" class="tab-btn px-3 py-1.5 rounded-full transition bg-sky-600 text-white shadow-sm">1. Khởi động</button>
+                <button onclick="switchTab(1)" class="tab-btn px-3 py-1.5 rounded-full transition bg-slate-100 text-slate-700 hover:bg-sky-100">2. Nhận biết</button>
+                <button onclick="switchTab(2)" class="tab-btn px-3 py-1.5 rounded-full transition bg-slate-100 text-slate-700 hover:bg-sky-100">3. Các dạng NL</button>
+                <button onclick="switchTab(3)" class="tab-btn px-3 py-1.5 rounded-full transition bg-slate-100 text-slate-700 hover:bg-sky-100">4. Luyện tập</button>
+                <button onclick="switchTab(4)" class="tab-btn px-3 py-1.5 rounded-full transition bg-slate-100 text-slate-700 hover:bg-sky-100">5. Vận dụng</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Nội dung chính từng Slide/Tab -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+
+        <!-- ==================== TAB 0: KHỞI ĐỘNG ==================== -->
+        <section id="tab-0" class="tab-section active space-y-6">
+            <!-- Trang bìa -->
+            <div class="bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white rounded-3xl p-8 sm:p-12 text-center shadow-lg relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 text-9xl opacity-15 select-none">☀️</div>
+                <div class="absolute -bottom-8 -left-8 text-9xl opacity-15 select-none">⚡</div>
+                <span class="inline-block px-4 py-1 bg-white/20 backdrop-blur rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase mb-3">
+                    Khoa học tự nhiên lớp 6 • Chủ đề Năng lượng
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-bold mb-3 drop-shadow">MỘT SỐ DẠNG NĂNG LƯỢNG</h2>
+                <p class="text-sky-100 text-sm sm:text-lg max-w-2xl mx-auto">
+                    Bài giảng tương tác trực quan giúp các em dễ hiểu, dễ nhớ và dễ ghi chép tổng hợp.
+                </p>
+            </div>
+
+            <!-- Câu hỏi mở đầu -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="bg-amber-100 text-amber-600 p-3 rounded-2xl text-2xl">🚀</span>
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800">Câu hỏi mở đầu</h3>
+                        <p class="text-slate-600 text-sm sm:text-base">Em hãy chỉ ra các dạng năng lượng xuất hiện trong những hiện tượng này?</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pháo hoa -->
+                    <div class="bg-gradient-to-b from-indigo-950 to-slate-900 text-white rounded-2xl p-6 text-center flex flex-col items-center justify-between border-2 border-indigo-400 shadow">
+                        <!-- Minh họa SVG Pháo hoa -->
+                        <svg class="w-28 h-28 mb-2" viewBox="0 0 120 120" fill="none">
+                            <circle cx="60" cy="52" r="6" fill="#FDE047"/>
+                            <path d="M60 12V32M60 72V92M20 52H40M80 52H100M32 24L46 38M74 66L88 80M88 24L74 38M46 66L32 80" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M60 22V36M60 68V82M30 52H44M76 52H90" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="60" cy="10" r="3" fill="#38BDF8"/>
+                            <circle cx="28" cy="20" r="3" fill="#F472B6"/>
+                            <circle cx="92" cy="20" r="3" fill="#A3E635"/>
+                            <circle cx="18" cy="52" r="3" fill="#FDE047"/>
+                            <circle cx="102" cy="52" r="3" fill="#38BDF8"/>
+                        </svg>
+                        <h4 class="text-xl font-bold text-amber-300 mb-2">Pháo hoa nở rộ trên bầu trời</h4>
+                        <button onclick="toggleReveal('reveal-firework')" class="mt-2 px-5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-900 rounded-full text-sm font-bold transition shadow">
+                            Xem gợi ý
+                        </button>
+                        <p id="reveal-firework" class="hidden mt-3 text-sm bg-white/10 p-3 rounded-xl text-indigo-100 border border-white/15">
+                            Xuất hiện: <strong>Quang năng</strong> (ánh sáng rực rỡ), <strong>Năng lượng âm</strong> (tiếng nổ đùng đoàng), <strong>Nhiệt năng</strong> (tỏa nhiệt) và <strong>Động năng</strong> (bay lên cao). Ngoài ra thuốc pháo chứa <strong>Hóa năng</strong>!
+                        </p>
+                    </div>
+
+                    <!-- Tia sét -->
+                    <div class="bg-gradient-to-b from-slate-900 to-sky-950 text-white rounded-2xl p-6 text-center flex flex-col items-center justify-between border-2 border-sky-400 shadow">
+                        <!-- Minh họa SVG Tia sét & Đám mây -->
+                        <svg class="w-28 h-28 mb-2" viewBox="0 0 120 120" fill="none">
+                            <path d="M30 58H88C97 58 104 51 104 42C104 34 98 27 90 26C87 17 79 11 69 11C59 11 50 17 47 26C37 26 28 34 28 45C28 52 29 56 30 58Z" fill="#64748B"/>
+                            <path d="M64 48L46 78H60L52 108L80 70H64L74 48H64Z" fill="#FDE047" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                        <h4 class="text-xl font-bold text-sky-300 mb-2">Tia sét khi trời mưa giông</h4>
+                        <button onclick="toggleReveal('reveal-lightning')" class="mt-2 px-5 py-2 bg-sky-400 hover:bg-sky-300 text-slate-900 rounded-full text-sm font-bold transition shadow">
+                            Xem gợi ý
+                        </button>
+                        <p id="reveal-lightning" class="hidden mt-3 text-sm bg-white/10 p-3 rounded-xl text-sky-100 border border-white/15">
+                            Xuất hiện: <strong>Điện năng</strong> (dòng điện cực mạnh), <strong>Quang năng</strong> (tia chớp sáng lòa), <strong>Năng lượng âm</strong> (tiếng sấm ầm ầm) và <strong>Nhiệt năng</strong> (làm nóng không khí).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 1: PHẦN I - NHẬN BIẾT NĂNG LƯỢNG ==================== -->
+        <section id="tab-1" class="tab-section space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-sky-100 text-sky-600 p-3 rounded-2xl text-2xl">🔍</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">I. NHẬN BIẾT NĂNG LƯỢNG</h2>
+                        <p class="text-slate-600 text-sm sm:text-base">
+                            Trong cuộc sống hàng ngày, chúng ta có thể <strong>nhận biết năng lượng qua các biểu hiện của nó</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-sky-50 border-l-4 border-sky-500 p-4 rounded-2xl mb-6 flex items-center justify-between flex-wrap gap-2">
+                    <p class="text-sky-900 font-semibold text-sm sm:text-base">
+                        👉 Hoạt động tương tác: Bấm vào từng vật quanh phòng học bên dưới để xem dạng năng lượng nó sử dụng!
+                    </p>
+                    <button onclick="revealAllClassroom()" class="text-xs font-bold bg-sky-600 text-white px-3 py-1.5 rounded-full hover:bg-sky-700 transition">
+                        Hiện tất cả
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Quạt trần -->
+                    <button onclick="toggleReveal('room-1')" class="energy-card text-center bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 hover:border-sky-400">
+                        <div class="text-5xl mb-3">🌀</div>
+                        <h3 class="font-bold text-lg text-slate-800">Quạt trần</h3>
+                        <p class="text-xs text-slate-500 mt-1">(Bấm để xem dạng năng lượng)</p>
+                        <div id="room-1" class="hidden mt-3 p-2.5 bg-amber-100 text-amber-900 rounded-xl text-sm font-bold border border-amber-300">
+                            ⚡ Điện năng
+                        </div>
+                    </button>
+
+                    <!-- Điều hòa -->
+                    <button onclick="toggleReveal('room-2')" class="energy-card text-center bg-cyan-50 border-2 border-cyan-200 rounded-2xl p-5 hover:border-cyan-400">
+                        <div class="text-5xl mb-3">❄️</div>
+                        <h3 class="font-bold text-lg text-slate-800">Điều hòa</h3>
+                        <p class="text-xs text-slate-500 mt-1">(Bấm để xem dạng năng lượng)</p>
+                        <div id="room-2" class="hidden mt-3 p-2.5 bg-amber-100 text-amber-900 rounded-xl text-sm font-bold border border-amber-300">
+                            ⚡ Điện năng
+                        </div>
+                    </button>
+
+                    <!-- Loa máy tính -->
+                    <button onclick="toggleReveal('room-3')" class="energy-card text-center bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-5 hover:border-indigo-400">
+                        <div class="text-5xl mb-3">🔊</div>
+                        <h3 class="font-bold text-lg text-slate-800">Loa máy tính</h3>
+                        <p class="text-xs text-slate-500 mt-1">(Bấm để xem dạng năng lượng)</p>
+                        <div id="room-3" class="hidden mt-3 p-2.5 bg-pink-100 text-pink-900 rounded-xl text-sm font-bold border border-pink-300">
+                            🔔 Âm thanh (NL âm)
+                        </div>
+                    </button>
+
+                    <!-- Cây cảnh bên cửa sổ -->
+                    <button onclick="toggleReveal('room-4')" class="energy-card text-center bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 hover:border-emerald-400">
+                        <div class="text-5xl mb-3">🪴</div>
+                        <h3 class="font-bold text-lg text-slate-800">Cây cảnh bên cửa sổ</h3>
+                        <p class="text-xs text-slate-500 mt-1">(Bấm để xem dạng năng lượng)</p>
+                        <div id="room-4" class="hidden mt-3 p-2.5 bg-yellow-100 text-yellow-900 rounded-xl text-sm font-bold border border-yellow-300">
+                            ☀️ Ánh sáng Mặt Trời
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: PHẦN II - CÁC DẠNG NĂNG LƯỢNG ==================== -->
+        <section id="tab-2" class="tab-section space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-emerald-100 text-emerald-600 p-3 rounded-2xl text-2xl">🌈</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">II. CÁC DẠNG NĂNG LƯỢNG THƯỜNG GẶP</h2>
+                        <p class="text-slate-500 text-sm">Quan sát 7 dạng năng lượng quen thuộc cùng dấu hiệu nhận biết dễ nhớ!</p>
+                    </div>
+                </div>
+
+                <!-- 7 thẻ trực quan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- 1. Động năng -->
+                    <div class="energy-card rounded-2xl p-5 border-2 border-blue-200 bg-blue-50/50">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-4xl">🚗</span>
+                            <h3 class="text-lg font-bold text-blue-800">1. Động năng</h3>
+                        </div>
+                        <p class="text-sm text-slate-700 mb-2"><strong>Dấu hiệu:</strong> Do <u>chuyển động</u> của vật.</p>
+                        <p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-blue-100">
+                            Ví dụ: Cối xay gió quay, ô tô chạy, bạn nhỏ đá bóng.
+                        </p>
+                    </div>
+
+                    <!-- 2. Thế năng hấp dẫn -->
+                    <div class="energy-card rounded-2xl p-5 border-2 border-teal-200 bg-teal-50/50">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-4xl">🪁</span>
+                            <h3 class="text-lg font-bold text-teal-800">2. Thế năng hấp dẫn</h3>
+                        </div>
+                        <p class="text-sm text-slate-700 mb-2"><strong>Dấu hiệu:</strong> Do vật <u>ở trên cao</u> so với mặt đất.</p>
+                        <p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-teal-100">
+                            Ví dụ: Đập thủy điện, con diều bay, búa đóng cọc trên cao.
+                        </p>
+                    </div>
+
+                    <!-- 3. Hóa năng -->
+                    <div class="energy-card rounded-2xl p-5 border-2 border-purple-200 bg-purple-50/50">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-4xl">🔋</span>
+                            <h3 class="text-lg font-bold text-purple-800">3. Hóa năng</h3>
+                        </div>
+                        <p class="text-sm text-slate-700 mb-2"><strong>Dấu hiệu:</strong> Sinh ra do phản ứng hóa học / lưu trữ trong hóa chất.</p>
+                        <p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-purple-100">
+                            Ví dụ: Thực phẩm, pin, que diêm, pháo hoa.
+                        </p>
+                    </div>
+
+                    <!-- 4. Điện năng -->
+                    <div class="energy-card rounded-2xl p-5 border-2 border-amber-200 bg-amber-50/50">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-4xl">💡</span>
+                            <h3 class="text-lg font-bold text-amber-800">4. Điện năng</h3>
+                        </div>
+                        <p class="text-sm text-slate-700 mb-2"><strong>Dấu hiệu:</strong> Tạo ra bởi <u>dòng điện</u>.</p>
+                        <p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-amber-100">
+                            Ví dụ: Đèn pin, ti vi, pin, máy phát điện.
+                        </p>
+                    </div>
+
+                    <!-- 5. Quang năng -->
+                    <div class="energy-card rounded-2xl p-5 border-2 border-yellow-300 bg-yellow-50/60">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-4xl">☀️</span>
+                            <h3 class="text-lg font-bold text-yellow-800">5. Quang năng (Ánh sáng)</h3>
+                        </div>
+                        <p class="text-sm text-slate-700 mb-2"><strong>Dấu hiệu:</strong> Phát ra từ các <u>nguồn sáng</u>.</p>
+                        <p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-yellow-200">
+                            Ví dụ: Mặt Trời, đèn dầu, con đom đóm.
+                        </p>
+                    </div>
+
+                    <!-- 6. Năng lượng âm -->
+                    <div class="energy-card rounded-2xl p-5 border-2 border-pink-200 bg-pink-50/50">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-4xl">🔔</span>
+                            <h3 class="text-lg font-bold text-pink-800">6. Năng lượng âm</h3>
+                        </div>
+                        <p class="text-sm text-slate-700 mb-2"><strong>Dấu hiệu:</strong> Lan truyền từ các <u>nguồn âm</u>.</p>
+                        <p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-pink-100">
+                            Ví dụ: Chuông rung, loa, điện thoại ống bơ.
+                        </p>
+                    </div>
+
+                    <!-- 7. Nhiệt năng -->
+                    <div class="energy-card rounded-2xl p-5 border-2 border-red-200 bg-red-50/50 sm:col-span-2 lg:col-span-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="text-4xl">🔥</span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-red-800">7. Nhiệt năng (Năng lượng nhiệt)</h3>
+                                    <p class="text-sm text-slate-700"><strong>Dấu hiệu:</strong> Sinh ra từ các <u>nguồn nhiệt</u>, làm vật nóng lên.</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 bg-white p-3 rounded-xl border border-red-100">
+                                <strong>Ví dụ:</strong> Mặt Trời, bếp ga đang đun nước sôi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GÓC GHI CHÉP VÀO VỞ (DẠNG VỞ Ô LY) -->
+            <div class="notebook-paper rounded-3xl p-6 sm:p-8 shadow-md border border-sky-200">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-3xl">📝</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-rose-600">GÓC GHI CHÉP VÀO VỞ</h3>
+                    </div>
+                    <span class="text-xs font-bold bg-rose-100 text-rose-700 px-3 py-1 rounded-full border border-rose-200">Chép ngắn gọn phần này</span>
+                </div>
+
+                <div class="space-y-3 text-slate-800 text-sm sm:text-base">
+                    <p><strong>1. Nhận biết năng lượng:</strong> Qua các biểu hiện của nó trong đời sống.</p>
+                    <p><strong>2. Bảng tổng hợp các dạng năng lượng thường gặp:</strong></p>
+                    <div class="overflow-x-auto bg-white/90 rounded-2xl border border-sky-200 shadow-sm">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead class="bg-sky-600 text-white">
+                                <tr>
+                                    <th class="p-3 border-r border-sky-500 w-1/3">Dạng năng lượng</th>
+                                    <th class="p-3">Dấu hiệu nhận biết ngắn gọn</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sky-100">
+                                <tr><td class="p-2.5 font-bold text-blue-800">Động năng</td><td class="p-2.5">Do chuyển động của vật.</td></tr>
+                                <tr class="bg-sky-50/40"><td class="p-2.5 font-bold text-teal-800">Thế năng hấp dẫn</td><td class="p-2.5">Do vật ở trên cao so với mặt đất.</td></tr>
+                                <tr><td class="p-2.5 font-bold text-purple-800">Hóa năng</td><td class="p-2.5">Lưu trữ trong hóa chất (thực phẩm, pin, diêm, pháo hoa...).</td></tr>
+                                <tr class="bg-sky-50/40"><td class="p-2.5 font-bold text-amber-800">Điện năng</td><td class="p-2.5">Tạo ra bởi dòng điện.</td></tr>
+                                <tr><td class="p-2.5 font-bold text-yellow-800">Quang năng</td><td class="p-2.5">Phát ra từ các nguồn sáng.</td></tr>
+                                <tr class="bg-sky-50/40"><td class="p-2.5 font-bold text-pink-800">Năng lượng âm</td><td class="p-2.5">Lan truyền từ các nguồn âm.</td></tr>
+                                <tr><td class="p-2.5 font-bold text-red-800">Nhiệt năng</td><td class="p-2.5">Sinh ra từ các nguồn nhiệt, làm nóng vật.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: PHẦN III - LUYỆN TẬP TƯƠNG TÁC ==================== -->
+        <section id="tab-3" class="tab-section space-y-6">
+            <!-- Trắc nghiệm 3 câu -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="bg-rose-100 text-rose-600 p-3 rounded-2xl text-2xl">🎯</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">III. LUYỆN TẬP TƯƠNG TÁC</h2>
+                        <p class="text-slate-500 text-sm">Phần A: Chọn đáp án đúng nhất cho 3 câu hỏi trắc nghiệm sau.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Câu 1 -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200" id="q1">
+                        <p class="font-bold text-slate-800 mb-3">Câu 1: Trường hợp nào dưới đây là biểu hiện của nhiệt năng?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button onclick="checkQuiz(1, 'A', 'A', this, 'Đúng rồi! Nhiệt năng có biểu hiện đặc trưng là làm cho vật nóng lên.')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">A. Làm cho vật nóng lên.</button>
+                            <button onclick="checkQuiz(1, 'B', 'A', this, 'Làm vật chuyển động là biểu hiện của động năng nhé!')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">B. Làm cho vật chuyển động.</button>
+                            <button onclick="checkQuiz(1, 'C', 'A', this, 'Phản chiếu ánh sáng liên quan đến quang năng nhé!')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">C. Phản chiếu được ánh sáng.</button>
+                            <button onclick="checkQuiz(1, 'D', 'A', this, 'Truyền được âm là biểu hiện của năng lượng âm nhé!')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">D. Truyền được âm.</button>
+                        </div>
+                        <p id="feedback-1" class="hidden mt-3 text-sm font-semibold p-2.5 rounded-xl"></p>
+                    </div>
+
+                    <!-- Câu 2 -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200" id="q2">
+                        <p class="font-bold text-slate-800 mb-3">Câu 2: Dạng năng lượng nào cần thiết để nước đá tan thành nước?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button onclick="checkQuiz(2, 'A', 'B', this, 'Không phải ánh sáng, mà cần nhiệt lượng để đá nóng chảy.')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">A. Năng lượng ánh sáng.</button>
+                            <button onclick="checkQuiz(2, 'B', 'B', this, 'Chính xác! Nước đá hấp thụ năng lượng nhiệt để tan thành nước lỏng.')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">B. Năng lượng nhiệt.</button>
+                            <button onclick="checkQuiz(2, 'C', 'B', this, 'Hóa năng không phải dạng năng lượng trực tiếp làm tan đá.')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">C. Năng lượng hóa học.</button>
+                            <button onclick="checkQuiz(2, 'D', 'B', this, 'Năng lượng âm thanh không làm tan nước đá đâu nhé!')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">D. Năng lượng âm thanh.</button>
+                        </div>
+                        <p id="feedback-2" class="hidden mt-3 text-sm font-semibold p-2.5 rounded-xl"></p>
+                    </div>
+
+                    <!-- Câu 3 -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200" id="q3">
+                        <p class="font-bold text-slate-800 mb-3">Câu 3: Dạng năng lượng được dự trữ trong que diêm, pháo hoa là:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button onclick="checkQuiz(3, 'A', 'C', this, 'Khi cháy mới tỏa nhiệt, còn khi dự trữ bên trong là hóa năng.')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">A. Nhiệt năng.</button>
+                            <button onclick="checkQuiz(3, 'B', 'C', this, 'Cơ năng liên quan đến chuyển động hoặc vị trí trên cao.')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">B. Cơ năng.</button>
+                            <button onclick="checkQuiz(3, 'C', 'C', this, 'Tuyệt vời! Que diêm và pháo hoa dự trữ năng lượng dưới dạng hóa năng.')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">C. Hóa năng.</button>
+                            <button onclick="checkQuiz(3, 'D', 'C', this, 'Khi phát nổ/cháy mới tạo ra quang năng nhé!')" class="quiz-btn text-left p-3 rounded-xl border bg-white hover:bg-sky-50 transition font-medium">D. Quang năng.</button>
+                        </div>
+                        <p id="feedback-3" class="hidden mt-3 text-sm font-semibold p-2.5 rounded-xl"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài tập ghép nối nhanh 5 hoạt động -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800">Phần B: Bài tập ghép nối nhanh</h3>
+                        <p class="text-slate-500 text-sm">Chọn nguồn năng lượng phù hợp với mỗi hoạt động sau:</p>
+                    </div>
+                    <button onclick="checkMatching()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-2 rounded-full text-sm transition shadow">
+                        Kiểm tra đáp án
+                    </button>
+                </div>
+
+                <div class="space-y-3" id="matching-list">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-sky-50/70 p-3.5 rounded-2xl border border-sky-100">
+                        <span class="font-semibold text-slate-800">1. Máy hút bụi đang hoạt động</span>
+                        <select data-answer="dien" class="match-select p-2 rounded-xl border border-sky-300 bg-white text-sm font-semibold">
+                            <option value="">-- Chọn nguồn NL --</option>
+                            <option value="dien">Điện năng</option>
+                            <option value="gio">Gió</option>
+                            <option value="thucpham">Thực phẩm</option>
+                            <option value="amthanh">Âm thanh</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-sky-50/70 p-3.5 rounded-2xl border border-sky-100">
+                        <span class="font-semibold text-slate-800">2. Chong chóng giấy đang quay</span>
+                        <select data-answer="gio" class="match-select p-2 rounded-xl border border-sky-300 bg-white text-sm font-semibold">
+                            <option value="">-- Chọn nguồn NL --</option>
+                            <option value="dien">Điện năng</option>
+                            <option value="gio">Gió</option>
+                            <option value="thucpham">Thực phẩm</option>
+                            <option value="amthanh">Âm thanh</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-sky-50/70 p-3.5 rounded-2xl border border-sky-100">
+                        <span class="font-semibold text-slate-800">3. Học sinh đạp xe trong công viên</span>
+                        <select data-answer="thucpham" class="match-select p-2 rounded-xl border border-sky-300 bg-white text-sm font-semibold">
+                            <option value="">-- Chọn nguồn NL --</option>
+                            <option value="dien">Điện năng</option>
+                            <option value="gio">Gió</option>
+                            <option value="thucpham">Thực phẩm</option>
+                            <option value="amthanh">Âm thanh</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-sky-50/70 p-3.5 rounded-2xl border border-sky-100">
+                        <span class="font-semibold text-slate-800">4. Mặt nước rung trước màng loa</span>
+                        <select data-answer="amthanh" class="match-select p-2 rounded-xl border border-sky-300 bg-white text-sm font-semibold">
+                            <option value="">-- Chọn nguồn NL --</option>
+                            <option value="dien">Điện năng</option>
+                            <option value="gio">Gió</option>
+                            <option value="thucpham">Thực phẩm</option>
+                            <option value="amthanh">Âm thanh</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-sky-50/70 p-3.5 rounded-2xl border border-sky-100">
+                        <span class="font-semibold text-slate-800">5. Cầu thủ chuyền bóng cho đồng đội</span>
+                        <select data-answer="thucpham" class="match-select p-2 rounded-xl border border-sky-300 bg-white text-sm font-semibold">
+                            <option value="">-- Chọn nguồn NL --</option>
+                            <option value="dien">Điện năng</option>
+                            <option value="gio">Gió</option>
+                            <option value="thucpham">Thực phẩm / Cơ năng</option>
+                            <option value="amthanh">Âm thanh</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="match-result" class="hidden mt-4 p-3 rounded-xl text-sm font-bold text-center"></p>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: PHẦN IV - VẬN DỤNG & DẶN DÒ ==================== -->
+        <section id="tab-4" class="tab-section space-y-6">
+            <div class="bg-gradient-to-br from-indigo-600 to-blue-600 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold uppercase mb-2">IV. Vận dụng • Thảo luận</span>
+                        <h2 class="text-2xl font-bold mb-3">Thử thách 3 phút!</h2>
+                        <p class="text-blue-100 leading-relaxed mb-4">
+                            Trình bày ý kiến của em về dạng năng lượng <strong>dễ vận chuyển, dễ sử dụng và dễ chuyển hóa thành dạng năng lượng khác</strong>.
+                        </p>
+                        <button onclick="toggleReveal('hint-van-dung')" class="text-xs font-bold bg-amber-400 text-slate-900 px-4 py-2 rounded-full hover:bg-amber-300 transition shadow">
+                            💡 Xem gợi ý đáp án
+                        </button>
+                        <p id="hint-van-dung" class="hidden mt-3 text-sm bg-white/15 p-3.5 rounded-xl border border-white/20">
+                            Đó là <strong>Năng lượng điện (Điện năng)</strong>! Vì điện năng dễ truyền tải đi xa qua dây dẫn và dễ chuyển hóa thành nhiệt (nồi cơm điện), ánh sáng (bóng đèn), chuyển động (quạt), âm thanh (loa)...
+                        </p>
+                    </div>
+
+                    <!-- Đồng hồ đếm ngược 03:00 -->
+                    <div class="bg-white/10 backdrop-blur rounded-2xl p-6 text-center border border-white/25">
+                        <div class="text-xs uppercase tracking-widest text-sky-200 font-bold mb-1">Đồng hồ thảo luận</div>
+                        <div id="timer-display" class="text-5xl sm:text-6xl font-bold tracking-wider font-mono mb-5">03:00</div>
+                        <div class="flex flex-wrap justify-center gap-2.5">
+                            <button onclick="startTimer()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-bold px-4 py-2 rounded-full text-sm transition shadow">▶ Bắt đầu</button>
+                            <button onclick="pauseTimer()" class="bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold px-4 py-2 rounded-full text-sm transition shadow">⏸ Tạm dừng</button>
+                            <button onclick="resetTimer()" class="bg-white/20 hover:bg-white/30 text-white font-bold px-4 py-2 rounded-full text-sm transition">↺ Đặt lại</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nhiệm vụ về nhà -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <span class="text-5xl">🎒</span>
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 mb-2">NHIỆM VỤ VỀ NHÀ</h3>
+                        <ol class="text-sm sm:text-base text-slate-700 list-decimal list-inside space-y-1.5 font-medium">
+                            <li>Ôn tập các kiến thức đã học.</li>
+                            <li>Làm các bài tập trong Sách bài tập (SBT).</li>
+                            <li>Chuẩn bị bài mới: <strong>Bài 48 – Sự chuyển hóa năng lượng</strong>.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="text-center bg-sky-50 px-6 py-4 rounded-2xl border-2 border-dashed border-sky-300 shrink-0">
+                    <div class="text-4xl mb-1">😉</div>
+                    <p class="text-sm font-bold text-sky-800">Cảm ơn các em<br>đã lắng nghe!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Thanh điều hướng Trước / Tiếp theo ở cuối trang -->
+    <footer class="max-w-6xl w-full mx-auto px-4 pb-6">
+        <div class="flex items-center justify-between bg-white rounded-2xl p-3 shadow-sm border border-sky-100">
+            <button id="prev-btn" onclick="prevTab()" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-sky-100 disabled:opacity-40 transition">
+                ← Phần trước
+            </button>
+            <span id="slide-indicator" class="text-xs sm:text-sm font-bold text-sky-700">Phần 1 / 5</span>
+            <button id="next-btn" onclick="nextTab()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-600 text-white hover:bg-sky-700 disabled:opacity-40 transition shadow-sm">
+                Phần tiếp theo →
+            </button>
+        </div>
+    </footer>
+
+    <!-- JavaScript điều khiển tương tác -->
+    <script>
+        let currentTab = 0;
+        const totalTabs = 5;
+
+        // Chuyển tab/slide bài giảng
+        function switchTab(index) {
+            currentTab = index;
+            const sections = document.querySelectorAll('.tab-section');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            sections.forEach((sec, i) => {
+                sec.classList.toggle('active', i === index);
+            });
+
+            buttons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = 'tab-btn px-3 py-1.5 rounded-full transition bg-sky-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'tab-btn px-3 py-1.5 rounded-full transition bg-slate-100 text-slate-700 hover:bg-sky-100';
+                }
+            });
+
+            document.getElementById('slide-indicator').textContent = `Phần ${index + 1} / ${totalTabs}`;
+            document.getElementById('prev-btn').disabled = index === 0;
+            document.getElementById('next-btn').disabled = index === totalTabs - 1;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevTab() {
+            if (currentTab > 0) switchTab(currentTab - 1);
+        }
+
+        function nextTab() {
+            if (currentTab < totalTabs - 1) switchTab(currentTab + 1);
+        }
+
+        // Ẩn/hiện gợi ý
+        function toggleReveal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        // Hiện tất cả các thẻ phòng học
+        function revealAllClassroom() {
+            ['room-1', 'room-2', 'room-3', 'room-4'].forEach(id => {
+                document.getElementById(id).classList.remove('hidden');
+            });
+        }
+
+        // Kiểm tra trắc nghiệm
+        function checkQuiz(questionNum, selected, correct, btnElement, message) {
+            const container = document.getElementById('q' + questionNum);
+            const feedback = document.getElementById('feedback-' + questionNum);
+            const buttons = container.querySelectorAll('.quiz-btn');
+
+            buttons.forEach(b => {
+                b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-500', 'text-rose-900');
+                b.classList.add('bg-white');
+            });
+
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+            if (selected === correct) {
+                btnElement.classList.remove('bg-white');
+                btnElement.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                feedback.classList.add('bg-emerald-100', 'text-emerald-800');
+                feedback.textContent = '🎉 ' + message;
+            } else {
+                btnElement.classList.remove('bg-white');
+                btnElement.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                feedback.classList.add('bg-rose-100', 'text-rose-800');
+                feedback.textContent = '😅 ' + message;
+            }
+        }
+
+        // Kiểm tra bài tập ghép nối
+        function checkMatching() {
+            const selects = document.querySelectorAll('.match-select');
+            let score = 0;
+
+            selects.forEach(sel => {
+                sel.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                if (sel.value === sel.dataset.answer) {
+                    score++;
+                    sel.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    sel.classList.add('border-rose-500', 'bg-rose-50');
+                }
+            });
+
+            const result = document.getElementById('match-result');
+            result.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-amber-100', 'text-amber-800');
+            if (score === selects.length) {
+                result.classList.add('bg-emerald-100', 'text-emerald-800');
+                result.textContent = `🎉 Xuất sắc! Em đã nối đúng cả ${score}/${selects.length} hoạt động!`;
+            } else {
+                result.classList.add('bg-amber-100', 'text-amber-800');
+                result.textContent = `Em đã nối đúng ${score}/${selects.length} hoạt động. Hãy kiểm tra lại các ô màu đỏ nhé!`;
+            }
+        }
+
+        // Đồng hồ đếm ngược 03:00
+        let timeLeft = 180;
+        let timerInterval = null;
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60);
+            const s = timeLeft % 60;
+            document.getElementById('timer-display').textContent =
+                String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    document.getElementById('timer-display').textContent = 'HẾT GIỜ!';
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timeLeft = 180;
+            updateTimerDisplay();
+        }
+
+        // Khởi tạo trạng thái ban đầu
+        switchTab(0);
+    </script>
+</body>
+</html>
